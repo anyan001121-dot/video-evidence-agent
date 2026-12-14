@@ -24,7 +24,12 @@ def test_native_process_timeout_and_cancellation():
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="Native FFmpeg is not installed")
-def test_real_media_extraction_with_fixed_asr(repo, tmp_path):
+@pytest.mark.parametrize("with_ocr", [False, True])
+def test_real_media_extraction_with_fixed_asr(repo, tmp_path, with_ocr):
+    if with_ocr and not shutil.which("tesseract"):
+        pytest.skip("Native Tesseract is not installed")
+    repo.settings.ocr_enabled = with_ocr
+    repo.settings.ocr_languages = "eng"
     path = tmp_path / "sample.mp4"
     command(
         [
@@ -64,6 +69,8 @@ def test_real_media_extraction_with_fixed_asr(repo, tmp_path):
     assert repo.job(job.id).status == "COMPLETED_WITH_WARNINGS"
     evidence = repo.evidence(video.id)
     assert len(evidence) == 1 and 1900 <= evidence[0].end_ms <= 2100
+    if with_ocr:
+        assert repo.checkpoint(job.id, "media:ocr:0") is not None
     assert not list((repo.settings.data_dir / "tmp").iterdir())
 
 

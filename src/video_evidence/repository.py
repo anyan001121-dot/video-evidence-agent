@@ -42,7 +42,9 @@ class Repository:
     @property
     def media_revision(self):
         s = self.settings
-        return digest([s.pipeline_revision, s.asr_model, s.ocr_enabled, s.ocr_languages])
+        return digest(
+            [s.pipeline_revision, s.model_base_url, s.asr_model, s.ocr_enabled, s.ocr_languages]
+        )
 
     def video(self, video_id: str) -> Video:
         with self.sessions() as db:
@@ -138,6 +140,7 @@ class Repository:
             [
                 s.workflow_revision,
                 s.provider,
+                s.model_base_url,
                 s.model_name,
                 s.embedding_model,
                 s.embedding_revision,

@@ -62,7 +62,10 @@ class Retriever:
             raise ValueError("Dense demo index currently accepts at most 256 spans per video")
         vectors = self.provider.embed([query] + [e.text for e in evidence])
         collection = (
-            "evidence_" + digest([s.embedding_model, s.embedding_revision, len(vectors[0])])[:20]
+            "evidence_"
+            + digest([s.model_base_url, s.embedding_model, s.embedding_revision, len(vectors[0])])[
+                :20
+            ]
         )
         with closing(QdrantClient(url=s.qdrant_url, timeout=10)) as client:
             if not client.collection_exists(collection):
