@@ -1,0 +1,95 @@
+{
+  "name": "synthetic-course-smoke-v1",
+  "synthetic": true,
+  "k": 3,
+  "video": {
+    "title": "数据结构课程：证据演示素材（人工编写）",
+    "source": "synthetic://data-structures-demo",
+    "spans": [
+      {
+        "start_ms": 0,
+        "end_ms": 60000,
+        "source": "ASR",
+        "text": "栈遵循后进先出规则，函数调用栈保存每次函数调用的局部状态。"
+      },
+      {
+        "start_ms": 60000,
+        "end_ms": 120000,
+        "source": "OCR",
+        "text": "队列遵循先进先出规则，常用于按到达顺序处理任务。"
+      },
+      {
+        "start_ms": 600000,
+        "end_ms": 660000,
+        "source": "ASR",
+        "text": "二叉树前序遍历先访问根节点，再访问左子树，最后访问右子树。"
+      },
+      {
+        "start_ms": 660000,
+        "end_ms": 720000,
+        "source": "OCR",
+        "text": "二叉树中序遍历按照左子树、根节点、右子树的顺序访问。"
+      },
+      {
+        "start_ms": 1200000,
+        "end_ms": 1260000,
+        "source": "ASR",
+        "text": "广度优先搜索使用队列保存待访问节点，逐层访问图中的节点。"
+      },
+      {
+        "start_ms": 1800000,
+        "end_ms": 1860000,
+        "source": "ASR",
+        "text": "对包含 n 个节点的二叉树完整遍历，时间复杂度为 O(n)。"
+      }
+    ]
+  },
+  "samples": [
+    {
+      "goal": "二叉树前序遍历的访问顺序",
+      "relevant_span_indices": [
+        2
+      ],
+      "expected_mode": "local"
+    },
+    {
+      "goal": "二叉树中序遍历的访问顺序",
+      "relevant_span_indices": [
+        3
+      ],
+      "expected_mode": "local"
+    },
+    {
+      "goal": "总结整节课的重点",
+      "relevant_span_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expected_mode": "global"
+    },
+    {
+      "goal": "比较栈和队列的规则",
+      "relevant_span_indices": [
+        0,
+        1
+      ],
+      "expected_mode": "compare"
+    },
+    {
+      "goal": "广度优先搜索使用什么结构",
+      "relevant_span_indices": [
+        4
+      ],
+      "expected_mode": "local"
+    },
+    {
+      "goal": "火星基地气压是多少",
+      "relevant_span_indices": [],
+      "expected_mode": "local"
+    }
+  ]
+}
