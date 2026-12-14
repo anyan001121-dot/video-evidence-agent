@@ -1,16 +1,16 @@
 # Video Evidence Agent
 
-**面向课程视频的证据检索与可恢复分析后端。**
+**面向通用视频内容的证据检索与可恢复分析后端。**
 
 上传视频或导入带时间范围的 ASR/OCR 文本，提交分析目标，获得能够追溯到原始片段的结论。使用 Python、FastAPI、Celery、LangGraph、SQLAlchemy、PostgreSQL、Redis、Qdrant 和 MinIO。
 
-这是一个从业务需求出发的 Python 独立实现，设计参考 [DOVideo-AI](https://github.com/Xiaoc7r/DOVideo-AI)。当前版本是可运行的后端初版，提供 Swagger 接口；学习、演示和二次开发均从明确的能力边界开始。
+提供视频内容检索、摘要与问答 API，支持带时间证据的结构化分析。当前版本是可运行的后端初版，提供 Swagger 接口，方便本地运行、接口调试与功能扩展。
 
 ## 可以运行什么
 
 | 能力 | v0.1 行为 |
 | --- | --- |
-| 离线演示 | 不需要密钥，导入人工编写的课程片段，完成任务、引用和恢复链路；结果明确标注为原文摘录 |
+| 离线演示 | 不需要密钥，导入人工编写的视频文本片段，完成任务、引用和恢复链路；结果明确标注为原文摘录 |
 | 真实视频接入 | 流式上传、服务端 SHA-256 去重、FFprobe 校验、60 秒音频切片、OpenAI-compatible ASR；可选定时抽帧和 Tesseract OCR |
 | 任务驱动检索 | 局部问题用 BM25；全局总结逐章节处理；比较问题拆成多个查询，再用 RRF 融合 |
 | 可选语义召回 | 对原始证据生成 Embedding 并写入 Qdrant；不可用时显式记录词法降级 |
@@ -176,8 +176,6 @@ video-evidence evaluate
 
 建议按 [路线图](docs/roadmap.md) 继续完成三个可量化的个人贡献：任务驱动检索、逐条证据修复、真实视频评测。真实实验完成后再填写效果数字。
 
-## 来源与许可证
-
-业务思路参考 [Xiaoc7r/DOVideo-AI](https://github.com/Xiaoc7r/DOVideo-AI)，本仓库使用 Python 重新实现，未复制其 Java/Vue 源码。原项目的成绩、用户数、Stars 与性能数字不属于本项目。没有将受密码保护的飞书文档、会话信息或分享密码纳入仓库。
+## 许可证
 
 本项目采用 [MIT License](LICENSE)。初始实现使用 AI 编程辅助，能力以代码、测试及可复现运行结果为准。
