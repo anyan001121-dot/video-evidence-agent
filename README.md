@@ -80,6 +80,8 @@ docker compose exec -T api python scripts/stack_smoke.py
 
 该配置启动 PostgreSQL、Redis、MinIO、迁移任务、API、Celery Worker 和 Beat。API 仅映射到本机 `127.0.0.1:8000`，MinIO 控制台为 `127.0.0.1:9001`；其余服务使用容器网络。Compose 会覆盖数据库、Redis 与存储地址，统一使用 PostgreSQL 和 MinIO。
 
+MinIO 从官方固定 Git 修订构建，避免依赖已经拒绝匿名拉取的发布镜像。首次构建需要下载 Go 模块并编译，耗时取决于网络与机器；后续复用 Docker 缓存。该独立服务遵循 MinIO 自身的许可证。
+
 `stack_smoke.py` 通过真实服务验证持久投递、异步终态、SSE 和对象存储往返，模型使用明确的离线摘录模式。它不访问付费模型。
 
 ```bash
